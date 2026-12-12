@@ -1,4 +1,5 @@
 import hmac
+import json
 import os
 from datetime import timedelta
 
@@ -51,7 +52,14 @@ def assessment():
     if not is_authenticated():
         return redirect(url_for("home"))
 
-    response = app.make_response(render_template("index.html"))
+    questions_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "questions.json")
+    try:
+        with open(questions_path, "r", encoding="utf-8") as questions_file:
+            questions = json.load(questions_file)
+    except (OSError, json.JSONDecodeError):
+        return render_template("setup_error.html"), 500
+
+    response = app.make_response(render_template("index.html", questions=questions))
     response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, private"
     response.headers["Pragma"] = "no-cache"
     response.headers["X-Content-Type-Options"] = "nosniff"

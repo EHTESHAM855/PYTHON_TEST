@@ -397,7 +397,7 @@
     "type": "Logic",
     "prompt": "A shop gives a 10% discount when the bill is at least 1000. Write the steps or code to calculate the amount payable for a given bill.",
     "expected": "If bill >= 1000, payable = bill * 0.9; otherwise payable = bill.",
-    "marks": 6,
+    "marks": 4,
     "options": null,
     "correct_index": null,
     "explanation": "Award for correct condition and calculation."
@@ -408,7 +408,7 @@
     "type": "Logic",
     "prompt": "Write a for loop that calculates the sum of all integers from 1 to 10.",
     "expected": "total = 0; for n in range(1, 11): total += n",
-    "marks": 6,
+    "marks": 4,
     "options": null,
     "correct_index": null,
     "explanation": "Award for accumulator initialization, correct range and update."
@@ -419,9 +419,89 @@
     "type": "Logic",
     "prompt": "Write code to import the math module and display the square root of 81. Also name the function used.",
     "expected": "import math; print(math.sqrt(81))",
-    "marks": 5,
+    "marks": 4,
     "options": null,
     "correct_index": null,
     "explanation": "Award for import, qualified function call and sqrt identification."
+  },
+  {
+    "id": "Q36",
+    "topic": "Tuples",
+    "type": "MCQ",
+    "prompt": "Which syntax creates a tuple containing exactly one item?",
+    "expected": "(5,)",
+    "marks": 1,
+    "options": [
+      "(5)",
+      "[5]",
+      "(5,)",
+      "{5}"
+    ],
+    "correct_index": 2,
+    "explanation": "A trailing comma is required to make a one-item tuple."
+  },
+  {
+    "id": "Q37",
+    "topic": "Sets",
+    "type": "MCQ",
+    "prompt": "Which operator gives the intersection of sets A and B?",
+    "expected": "&",
+    "marks": 1,
+    "options": [
+      "|",
+      "&",
+      "-",
+      "**"
+    ],
+    "correct_index": 1,
+    "explanation": "The & operator returns elements common to both sets."
+  },
+  {
+    "id": "Q38",
+    "topic": "Dictionaries",
+    "type": "MCQ",
+    "prompt": "Which dictionary method returns key-value pairs?",
+    "expected": "items()",
+    "marks": 1,
+    "options": [
+      "keys()",
+      "values()",
+      "items()",
+      "get()"
+    ],
+    "correct_index": 2,
+    "explanation": "items() returns a view of the dictionary's key-value pairs."
+  },
+  {
+    "id": "Q39",
+    "topic": "Control Statements",
+    "type": "MCQ",
+    "prompt": "Which keyword skips the remaining statements in the current loop iteration?",
+    "expected": "continue",
+    "marks": 1,
+    "options": [
+      "break",
+      "pass",
+      "continue",
+      "return"
+    ],
+    "correct_index": 2,
+    "explanation": "continue moves to the next loop iteration."
+  },
+  {
+    "id": "Q40",
+    "topic": "Functions",
+    "type": "MCQ",
+    "prompt": "What is the output?\ndef greet(name='Sam'):\n    print('Hello', name)\ngreet()",
+    "expected": "Hello Sam",
+    "marks": 1,
+    "options": [
+      "Hello",
+      "Hello Sam",
+      "Sam",
+      "Error"
+    ],
+    "correct_index": 1,
+    "explanation": "The default argument is used when no argument is passed."
   }
 ]

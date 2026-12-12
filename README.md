@@ -1,32 +1,25 @@
-# Python Lab — Password-protected Flask assessment on Vercel
+# Python Lab — 40-question Flask assessment
 
-## Files
+## Project files
+- `app.py` — Flask routes, password/session authentication, and loading the question bank.
+- `templates/login.html` — password-protected login page.
+- `templates/index.html` — assessment interface; questions are injected by Flask from JSON.
+- `templates/setup_error.html` — setup warning page.
+- `data/questions.json` — single source of truth for questions, expected answers, marks, and explanations.
+- `requirements.txt` — Flask dependency.
+- `public/` — retained project static assets.
 
-- `app.py` — Flask routes and server-side password/session protection
-- `templates/login.html` — login page
-- `templates/index.html` — your existing assessment page
-- `templates/setup_error.html` — setup warning if environment variables are missing
-- `requirements.txt` — Flask dependency
+## Assessment settings
+- 40 questions; 60 minutes; 100 total marks; syllabus sections 1–15.
+
+## Add or edit questions
+Edit only `data/questions.json`. Each question needs `id`, `topic`, `type`, `prompt`, `expected`, `marks`, `options`, `correct_index`, and `explanation`. For non-MCQ questions, use `options: null` and `correct_index: null`. Keep IDs unique. The displayed question count and total marks are calculated from this file.
 
 ## Vercel environment variables
-
-In Vercel, open **Project → Settings → Environment Variables** and add:
-
-1. `ASSESSMENT_PASSWORD` — the password you choose for the student.
-2. `SESSION_SECRET` — a long, random secret used to sign session cookies. Generate a different random value; do not reuse the assessment password.
-
-Apply the variables to Production (and Preview if you will test preview deployments), then redeploy.
+Set `ASSESSMENT_PASSWORD` and `SESSION_SECRET` in Vercel Project → Settings → Environment Variables. Do not commit actual secrets to GitHub. Apply variables to Production (and Preview if needed), then redeploy.
 
 ## Deploy
+Keep the existing Vercel project. Commit and push the complete project structure. Login is at `/`; assessment is at `/assessment` and requires an authenticated session. `/logout` clears the session. `/health` returns status.
 
-Keep the existing Vercel project and GitHub repository. Replace/add these files while preserving the structure, then commit and push. Vercel should redeploy automatically.
-
-The login is at `/`. The assessment route is `/assessment` and redirects to login unless the session is authenticated. A successful login lasts up to 8 hours, after which the student must sign in again. `/logout` clears the session (POST only).
-
-## Security notes
-
-- The assessment HTML is served by Flask only after server-side authentication. The login page does not include the assessment or its answer key.
-- The password is not stored in HTML/JavaScript; it is read from the server environment.
-- This is suitable for a small private tutoring assessment, but it is not a full enterprise authentication system. There is no persistent rate-limiting store, so consider stronger rate limiting if it becomes public or sensitive.
-- If an earlier version of the assessment was publicly deployed, assume its client-side answer key may already have been visible. This update protects it going forward but cannot undo prior exposure.
-- Do not commit actual passwords or session secrets to GitHub.
+## Notes
+Written and programming responses are included in the downloadable teacher report but are not automatically executed or graded.
