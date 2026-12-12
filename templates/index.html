@@ -1,315 +1,144 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Python diagnostic assessment covering topics through functions.">
-  <title>Python Lab — Skills Check</title>
-  <style>
-    :root{--bg:#f5f7fc;--ink:#182239;--muted:#667188;--line:#e1e6f0;--card:#fff;--accent:#635bdf;--soft:#efedff;--navy:#081a37;--green:#16865d;--amber:#a35e0a;--red:#bf3f52}
-    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
-    .top{height:66px;background:var(--navy);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100% - 980px)/2));position:sticky;top:0;z-index:4}.brand{display:flex;gap:10px;align-items:center;font-weight:850;letter-spacing:-.03em}.logo{display:grid;place-items:center;width:34px;height:34px;background:#ffcf35;color:#091a36;border-radius:10px;font-weight:950}.top small{color:#c4cce0;font-size:11px}
-    main{max-width:980px;margin:auto;padding:30px 20px 45px}.hero{background:linear-gradient(120deg,#071a38,#172b55);border-radius:22px;color:white;padding:28px;position:relative;overflow:hidden}.eyebrow{color:#ffcf35;text-transform:uppercase;font-size:10px;letter-spacing:.16em;font-weight:850}.hero h1{font-size:clamp(36px,6vw,58px);line-height:1.02;letter-spacing:-.06em;margin:12px 0}.hero h1 span{color:#ffcf35}.hero p{max-width:650px;color:#d1d9eb;font-size:14px;margin:0}.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.pills span{border:1px solid #52617c;border-radius:999px;padding:6px 10px;font-size:10px;color:#edf0f8}
-    .notice{margin:17px 0;padding:14px 16px;border-radius:13px;background:#fff8e6;border:1px solid #f2e3b5;color:#6b5521;font-size:12px}.notice strong{display:block;color:#48390e;margin-bottom:3px}
-    .dashboard{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;margin:16px 0 28px}.dashcard{background:white;border:1px solid var(--line);border-radius:14px;padding:15px 17px}.dashrow{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:11px;font-weight:750}.track{height:7px;background:#eceef5;border-radius:20px;overflow:hidden;margin:12px 0 7px}.fill{height:100%;width:0;background:var(--accent);transition:width .2s}.muted{color:var(--muted);font-size:10px}.timerline{display:flex;align-items:center;gap:12px}.timer{font-size:23px;font-weight:850;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.linkbtn{margin-left:auto;border:0;background:none;color:var(--accent);font-weight:800;cursor:pointer}
-    .section{margin:34px 0 12px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}.section .kicker{font-size:9px;letter-spacing:.16em;color:var(--accent);font-weight:850}.section h2{font-size:27px;letter-spacing:-.05em;margin:5px 0 0}.section p{font-size:12px;color:var(--muted);margin:4px 0 0}.count{background:#e9ebf3;color:#5d667b;border-radius:999px;padding:6px 9px;font-size:10px;font-weight:800;white-space:nowrap}
-    .q{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:18px;margin:10px 0;box-shadow:0 6px 22px #17264a08}.q:focus-within{border-color:#b7b1ff;box-shadow:0 0 0 3px var(--soft)}.q.missing{border-color:#e5a13a;box-shadow:0 0 0 3px #fff1d6}.qtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.num{width:29px;height:29px;border-radius:8px;background:var(--soft);color:var(--accent);display:grid;place-items:center;font-size:11px;font-weight:900}.tag{font-size:10px;color:#687287;font-weight:700}.marks{margin-left:auto;color:#788195;background:#f3f5f9;border-radius:6px;padding:3px 7px;font-size:10px}.q h3{font-size:14px;line-height:1.55;margin:13px 0 11px}.q pre{background:#121a2b;color:#e8edff;padding:14px 15px;border-radius:10px;overflow:auto;font-size:12px;line-height:1.7;margin:10px 0 13px}.q code,.sample code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.q textarea,.q input[type=text]{width:100%;border:1px solid #dce2ed;border-radius:9px;padding:11px 12px;background:#fcfcff;font:13px/1.6 Inter,system-ui,sans-serif;resize:vertical;outline:none;color:var(--ink)}.q textarea.code{font:12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:4}.q textarea:focus,.q input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--soft)}.q textarea::placeholder{color:#a0a8b7}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid2 label{font-size:11px;font-weight:750;color:#5c667a;display:grid;gap:6px}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.choice{position:relative}.choice input{position:absolute;opacity:0}.choice span{display:block;border:1px solid var(--line);border-radius:9px;padding:10px;font-size:12px;text-align:center;cursor:pointer}.choice input:checked+span{border-color:var(--accent);background:var(--soft);color:var(--accent);font-weight:800}.sample{background:#f8f9fd;border:1px solid var(--line);padding:10px 12px;border-radius:9px;font-size:11px;margin:10px 0}.sample strong{display:block;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
-    .submit{margin-top:30px;background:#eae8ff;border:1px solid #d8d4ff;border-radius:17px;padding:22px;display:flex;justify-content:space-between;gap:18px;align-items:center}.submit h2{font-size:24px;letter-spacing:-.05em;margin:0 0 5px}.submit p{font-size:12px;color:#625d83;margin:0;max-width:540px}.actions{display:flex;flex-direction:column;gap:8px;min-width:175px}.btn{border:1px solid transparent;border-radius:9px;padding:11px 14px;font-size:11px;font-weight:850;cursor:pointer}.primary{background:var(--accent);color:white}.primary:hover{background:#5047c4}.secondary{background:white;border-color:#d8dce8;color:var(--ink)}.hidden{display:none!important}
-    #report{background:white;border:1px solid var(--line);border-radius:18px;padding:23px;margin-top:25px}.reporthead{display:flex;justify-content:space-between;gap:15px}.reporthead h2{margin:5px 0;font-size:28px;letter-spacing:-.05em}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0}.stat{border:1px solid var(--line);border-radius:11px;padding:12px}.stat small{display:block;color:var(--muted);font-size:9px}.stat strong{font-size:24px}.skillgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.skill{border:1px solid var(--line);border-radius:10px;padding:11px}.skilltop{display:flex;justify-content:space-between;font-size:11px;font-weight:750;gap:8px}.skillbar{height:5px;background:#eef0f6;border-radius:9px;margin-top:8px;overflow:hidden}.skillbar i{display:block;height:100%;background:var(--accent)} .teacher-note{background:#f3f5fa;border-radius:10px;padding:12px;margin-top:16px;font-size:11px;color:var(--muted)}
-    .feedback-card{border:1px solid var(--line);border-radius:11px;padding:13px;margin:10px 0;background:#fff}
-    .feedback-card.correct{border-color:#a7dfc2;background:#f2fcf6}
-    .feedback-card.review{border-color:#f0d29a;background:#fffaf0}
-    .feedback-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;font-weight:850}
-    .status-pill{border-radius:999px;padding:4px 8px;font-size:9px;white-space:nowrap;background:#e8f8ef;color:#167247}
-    .review .status-pill{background:#fff0d2;color:#8a5a08}
-    .feedback-card p{font-size:12px;color:var(--muted);margin:8px 0}
-    .feedback-card pre{background:#121a2b;color:#e8edff;padding:12px;border-radius:8px;overflow:auto;font:11px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap}
-    .feedback-card .expected{font-size:11px;color:#36415a}
-    .feedback-card .expected strong{color:var(--ink)}.teacher-note strong{color:var(--ink)}.reportactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}footer{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:10px;border-top:1px solid var(--line);margin-top:35px;padding-top:18px}
-    @media(max-width:620px){.top{padding:0 15px;height:59px}main{padding:18px 13px 30px}.hero{padding:22px 18px}.dashboard{grid-template-columns:1fr}.section h2{font-size:23px}.q{padding:14px}.choices{grid-template-columns:1fr}.choice span{text-align:left}.submit{flex-direction:column;align-items:stretch}.actions{min-width:0}.skillgrid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}footer{flex-direction:column}}
-    @media print{.top,#assessment,.dashboard,footer,.reportactions{display:none!important}body{background:white}main{padding:0}.hero{display:none}#report{border:0}}
-  </style>
-</head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Python Lab diagnostic assessment — syllabus sections 1 to 15">
+<title>Python Lab — Diagnostic Assessment</title>
+<style>
+:root{--bg:#f3f6f4;--ink:#17251f;--muted:#68766f;--line:#dce6df;--card:#fff;--green:#176b4b;--deep:#0c2b21;--soft:#e8f3ed;--gold:#f4c84a;--warn:#fff4dc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{height:64px;background:var(--deep);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100% - 1050px)/2));position:sticky;top:0;z-index:10}.brand{font-weight:900;letter-spacing:.02em}.brand b{display:inline-grid;place-items:center;background:var(--gold);color:var(--deep);border-radius:9px;width:32px;height:32px;margin-right:9px}.headnote{font-size:11px;color:#c6d9ce}
+main{max-width:1050px;margin:auto;padding:28px 18px 50px}.hero{background:linear-gradient(120deg,#0c2b21,#175b40);border-radius:22px;color:white;padding:30px;position:relative;overflow:hidden}.eyebrow{color:var(--gold);font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}.hero h1{font-size:clamp(34px,6vw,54px);line-height:1.04;letter-spacing:-.055em;margin:12px 0}.hero h1 span{color:var(--gold)}.hero p{max-width:680px;color:#d5e6dc;font-size:14px}.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.pills span{border:1px solid #638676;border-radius:30px;padding:5px 10px;font-size:11px}
+.notice{background:#fff8e7;border:1px solid #efdfb6;border-radius:12px;padding:13px 16px;margin:16px 0;color:#6b5627;font-size:12px}.notice strong{display:block;color:#4a3b15}
+.dashboard{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;margin:16px 0}.dash{background:white;border:1px solid var(--line);border-radius:14px;padding:15px}.dashrow{display:flex;justify-content:space-between;font-size:11px;font-weight:800;gap:10px}.track{height:7px;background:#edf1ee;border-radius:10px;overflow:hidden;margin:11px 0 6px}.fill{height:100%;width:0;background:var(--green);transition:width .2s}.muted{color:var(--muted);font-size:11px}.timer{font-size:25px;font-weight:900;font-variant-numeric:tabular-nums}.timer.danger{color:#bd3e35}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:16px;align-items:start}.side{position:sticky;top:82px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}.side h3{font-size:12px;margin:0 0 10px}.qnav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.qnav button{border:1px solid var(--line);background:#f8faf8;border-radius:7px;padding:7px 0;font-size:11px;cursor:pointer;color:var(--ink)}.qnav button.active{background:var(--deep);color:white;border-color:var(--deep)}.qnav button.done{border-color:#83b69b;background:var(--soft)}.legend{font-size:10px;color:var(--muted);margin-top:12px;display:grid;gap:5px}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;min-height:350px}.qtop{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.badge{font-size:10px;font-weight:800;color:var(--green);background:var(--soft);padding:4px 8px;border-radius:20px}.marks{margin-left:auto;font-size:11px;color:var(--muted)}.qtitle{font-size:20px;line-height:1.35;margin:16px 0}.prompt{white-space:pre-wrap;background:#f6f8f6;border:1px solid var(--line);border-radius:10px;padding:14px;font:13px/1.7 ui-monospace,Consolas,monospace;margin:12px 0}.answer textarea{width:100%;min-height:150px;border:1px solid #ccd9d0;border-radius:10px;padding:12px;font:13px/1.65 ui-monospace,Consolas,monospace;resize:vertical}.answer textarea:focus{outline:3px solid #e1f0e6;border-color:var(--green)}.choices{display:grid;gap:9px}.choice{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);padding:12px;border-radius:10px;cursor:pointer}.choice:has(input:checked){border-color:var(--green);background:var(--soft)}.choice input{margin-top:4px;accent-color:var(--green)}
+.controls{display:flex;justify-content:space-between;gap:8px;margin-top:20px;flex-wrap:wrap}.btn{border:0;border-radius:9px;padding:11px 16px;font-weight:850;font-size:12px;cursor:pointer}.primary{background:var(--green);color:white}.secondary{background:#edf2ee;color:var(--ink)}.dangerbtn{background:#fff0ed;color:#a43c32}.submitbox{margin-top:16px;background:#f0f6f1;border:1px solid #d8e7dc;border-radius:13px;padding:15px;display:flex;justify-content:space-between;gap:12px;align-items:center}.submitbox p{margin:0;font-size:12px;color:var(--muted)}
+#result{display:none;background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:20px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.stat{border:1px solid var(--line);border-radius:10px;padding:12px}.stat small{display:block;color:var(--muted);font-size:10px}.stat strong{font-size:24px}.reportline{padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+@media(max-width:760px){header{padding:0 14px}.headnote{display:none}main{padding:16px 12px 35px}.hero{padding:22px}.dashboard{grid-template-columns:1fr}.layout{grid-template-columns:1fr}.side{position:static}.qnav{grid-template-columns:repeat(7,1fr)}.panel{padding:16px}.submitbox{align-items:flex-start;flex-direction:column}}
+@media print{header,.hero,.notice,.dashboard,.layout,.actions{display:none!important}#result{display:block!important;border:0}}
+</style></head>
 <body>
-<header class="top"><div class="brand"><span class="logo">Py</span><span>PYTHON LAB</span></div><small>CLASS 9 · SKILLS CHECK</small></header>
+<header><div class="brand"><b>Py</b>PYTHON LAB</div><div class="headnote">ARTH · PYTHON PROGRAMMING DIAGNOSTIC</div></header>
 <main>
-  <section class="hero">
-    <div class="eyebrow">Diagnostic assessment · Topics 01–14</div>
-    <h1>Think clearly.<br><span>Code independently.</span></h1>
-    <p>This assessment follows the Python syllabus covered in your lessons, from Introduction to Python through Functions. It is designed to reveal what you understand, what you can apply, and where you need more practice.</p>
-    <div class="pills"><span>18 questions</span><span>6 skill areas</span><span>45–60 minutes</span><span>Concepts + coding</span></div>
-  </section>
-  <div class="notice"><strong>Before you begin</strong>Work independently. Do not use AI, search engines, or copied solutions during this assessment. If you get stuck, write your best attempt and move on. Your teacher wants to understand your current skills—not catch you making mistakes.</div>
-  <section class="dashboard">
-    <div class="dashcard"><div class="dashrow"><span>YOUR PROGRESS</span><span id="progressText">0 of 18 answered</span></div><div class="track"><div class="fill" id="progressFill"></div></div><div class="dashrow muted"><span id="progressHint">Start with any question.</span><span id="progressPct">0%</span></div></div>
-    <div class="dashcard timerline"><div><div class="muted">TIME ELAPSED</div><div class="timer" id="timer">00:00</div></div><button type="button" class="linkbtn" id="pause">Pause</button></div>
-  </section>
-
-  <form id="assessment" autocomplete="off">
-    <div class="section"><div><div class="kicker">01 / FOUNDATION</div><h2>Introduction, syntax & data types</h2><p>Check core concepts, variables and basic Python statements.</p></div><span class="count">4 questions</span></div>
-    <article class="q" data-q="q1"><div class="qtop"><span class="num">01</span><span class="tag">Output prediction</span><span class="marks">2 marks</span></div><h3>What will this code display? Write the exact output.</h3><pre><code>name = "Ali"
-age = 14
-print(name)
-print(age + 1)</code></pre><textarea name="q1" rows="2" placeholder="Write the output..."></textarea></article>
-    <article class="q" data-q="q2"><div class="qtop"><span class="num">02</span><span class="tag">Data types</span><span class="marks">2 marks</span></div><h3>Write the data type of each value: 25, 3.14, "25", True.</h3><div class="grid2"><label>25<input type="text" name="q2a" placeholder="data type"></label><label>3.14<input type="text" name="q2b" placeholder="data type"></label><label>"25"<input type="text" name="q2c" placeholder="data type"></label><label>True<input type="text" name="q2d" placeholder="data type"></label></div></article>
-    <article class="q" data-q="q3"><div class="qtop"><span class="num">03</span><span class="tag">Syntax & debugging</span><span class="marks">2 marks</span></div><h3>Correct the error in this program.</h3><pre><code>name = input("Enter your name: ")
-print("Hello, " name)</code></pre><textarea name="q3" rows="3" class="code" placeholder="Write the corrected code..."></textarea></article>
-    <article class="q" data-q="q4"><div class="qtop"><span class="num">04</span><span class="tag">Input & output</span><span class="marks">2 marks</span></div><h3>Write a program that asks for two whole numbers and displays their sum.</h3><textarea name="q4" rows="4" class="code" placeholder="# Write your Python code..."></textarea></article>
-
-    <div class="section"><div><div class="kicker">02 / READ THE CODE</div><h2>Operators & type conversion</h2><p>Trace values and understand what expressions mean.</p></div><span class="count">3 questions</span></div>
-    <article class="q" data-q="q5"><div class="qtop"><span class="num">05</span><span class="tag">Operators / tracing</span><span class="marks">3 marks</span></div><h3>What is the exact output?</h3><pre><code>x = 5
-y = 2
-x = x + y
-y = x * 2
-print(x)
-print(y)</code></pre><textarea name="q5" rows="2" placeholder="Write the output..."></textarea></article>
-    <article class="q" data-q="q6"><div class="qtop"><span class="num">06</span><span class="tag">Type conversion</span><span class="marks">3 marks</span></div><h3>What is the difference between these two lines, and why might the second be useful?</h3><pre><code>age = input("Enter age: ")
-age = int(input("Enter age: "))</code></pre><textarea name="q6" rows="3" placeholder="Explain in your own words..."></textarea></article>
-    <article class="q" data-q="q7"><div class="qtop"><span class="num">07</span><span class="tag">String operations</span><span class="marks">2 marks</span></div><h3>What will this print?</h3><pre><code>word = "Python"
-print(word[0])
-print(word[1:4])
-print(word * 2)</code></pre><textarea name="q7" rows="3" placeholder="Write all three output lines..."></textarea></article>
-
-    <div class="section"><div><div class="kicker">03 / WORK WITH DATA</div><h2>Strings, lists, tuples, sets & dictionaries</h2><p>Test common operations and the differences between data structures.</p></div><span class="count">3 questions</span></div>
-    <article class="q" data-q="q8"><div class="qtop"><span class="num">08</span><span class="tag">Lists & indexing</span><span class="marks">3 marks</span></div><h3>What is the output? Then explain what <code>append()</code> does.</h3><pre><code>fruits = ["apple", "mango", "banana"]
-fruits.append("orange")
-print(fruits[1])
-print(len(fruits))</code></pre><textarea name="q8" rows="3" placeholder="Output and explanation..."></textarea></article>
-    <article class="q" data-q="q9"><div class="qtop"><span class="num">09</span><span class="tag">Tuples & sets</span><span class="marks">3 marks</span></div><h3>Give one key difference between a list and a tuple, and explain what a set does with duplicate values.</h3><textarea name="q9" rows="3" placeholder="Explain in your own words..."></textarea></article>
-    <article class="q" data-q="q10"><div class="qtop"><span class="num">10</span><span class="tag">Dictionaries</span><span class="marks">3 marks</span></div><h3>Write code to print the student's mark from this dictionary, then change the mark to 85.</h3><pre><code>student = {"name": "Sara", "mark": 72}</code></pre><textarea name="q10" rows="4" class="code" placeholder="# Your code..."></textarea></article>
-
-    <div class="section"><div><div class="kicker">04 / CONTROL THE FLOW</div><h2>Conditions & loops</h2><p>Use rules and repetition to solve small tasks.</p></div><span class="count">3 questions</span></div>
-    <article class="q" data-q="q11"><div class="qtop"><span class="num">11</span><span class="tag">If / elif / else</span><span class="marks">3 marks</span></div><h3>Write a program that asks for marks. Print "Excellent" for 80 or above, "Pass" for 40–79, and "Try again" below 40.</h3><textarea name="q11" rows="5" class="code" placeholder="# Write the complete program..."></textarea></article>
-    <article class="q" data-q="q12"><div class="qtop"><span class="num">12</span><span class="tag">Loops & debugging</span><span class="marks">3 marks</span></div><h3>This code should print 1 to 5 but never stops. Fix it.</h3><pre><code>i = 1
-while i <= 5:
-    print(i)</code></pre><textarea name="q12" rows="4" class="code" placeholder="# Corrected code..."></textarea></article>
-    <article class="q" data-q="q13"><div class="qtop"><span class="num">13</span><span class="tag">Nested loops / tracing</span><span class="marks">3 marks</span></div><h3>How many times will <code>*</code> be printed? Explain why.</h3><pre><code>for row in range(3):
-    for col in range(2):
-        print("*")</code></pre><textarea name="q13" rows="3" placeholder="Number of times and reason..."></textarea></article>
-
-    <div class="section"><div><div class="kicker">05 / REUSE YOUR CODE</div><h2>Functions</h2><p>Check whether you can define, call and use parameters and return values.</p></div><span class="count">3 questions</span></div>
-    <article class="q" data-q="q14"><div class="qtop"><span class="num">14</span><span class="tag">Define & call</span><span class="marks">3 marks</span></div><h3>Write a function named <code>greet</code> that prints "Hello, student!" and then call the function.</h3><textarea name="q14" rows="4" class="code" placeholder="# Your function and function call..."></textarea></article>
-    <article class="q" data-q="q15"><div class="qtop"><span class="num">15</span><span class="tag">Parameters & return</span><span class="marks">4 marks</span></div><h3>Write a function <code>square(n)</code> that returns the square of <code>n</code>. Then show how you would call it with 5 and print the result.</h3><textarea name="q15" rows="5" class="code" placeholder="# Write the function and call..."></textarea></article>
-    <article class="q" data-q="q16"><div class="qtop"><span class="num">16</span><span class="tag">Scope / debugging</span><span class="marks">3 marks</span></div><h3>What is wrong with this code? Correct it so it prints 12.</h3><pre><code>def add(a, b):
-    result = a + b
-
-print(add(5, 7))</code></pre><textarea name="q16" rows="4" class="code" placeholder="# Corrected code and brief reason..."></textarea></article>
-
-    <div class="section"><div><div class="kicker">06 / THINK LIKE A PROGRAMMER</div><h2>Independent problem-solving</h2><p>These questions show how you turn a task into steps and code.</p></div><span class="count">2 questions</span></div>
-    <article class="q" data-q="q17"><div class="qtop"><span class="num">17</span><span class="tag">Problem decomposition</span><span class="marks">4 marks</span></div><h3>A notebook costs ₹40. Ask how many notebooks someone wants, calculate the total, and display it. Write the complete program.</h3><div class="sample"><strong>Example</strong><code>How many notebooks? 3<br>Total cost: 120</code></div><textarea name="q17" rows="5" class="code" placeholder="# Your complete program..."></textarea></article>
-    <article class="q" data-q="q18"><div class="qtop"><span class="num">18</span><span class="tag">Create your own solution</span><span class="marks">4 marks</span></div><h3>Create a function named <code>is_even(n)</code> that returns <code>True</code> if a number is even and <code>False</code> otherwise. Call it and print the result for 7.</h3><textarea name="q18" rows="6" class="code" placeholder="# Write the function and test it..."></textarea></article>
-
-    <section class="submit"><div><h2>Ready to review?</h2><p>This assessment checks topics through Functions, matching your current lessons. The report shows attempts by topic; your teacher will review correctness and reasoning separately.</p></div><div class="actions"><button class="btn primary" type="button" id="createReport">Create my report →</button><button class="btn secondary" type="button" id="review">Review unanswered</button></div></section>
-  </form>
-
-  <section id="report" class="hidden" aria-live="polite">
-    <div class="reporthead"><div><div class="eyebrow" style="color:var(--accent)">ASSESSMENT COMPLETE</div><h2>Learning snapshot</h2><div class="muted">Completion is not the same as correctness. Use this report to guide a follow-up discussion.</div></div></div>
-    <div class="stats"><div class="stat"><small>ANSWERED</small><strong id="answeredStat">0/18</strong></div><div class="stat"><small>COMPLETION</small><strong id="percentStat">0%</strong></div><div class="stat"><small>TIME ELAPSED</small><strong id="timeStat">00:00</strong></div></div>
-    <h3>Attempted questions by skill area</h3><div id="skillReport" class="skillgrid"></div>
-    <div class="teacher-note"><strong>Teacher note</strong><br>This site does not automatically grade answers or store them on a server. Download the report and ask the student to explain or modify selected answers live. Pay special attention to questions left blank, code they cannot explain, and the amount of help needed.</div>
-    <div class="reportactions"><button class="btn primary" type="button" id="download">Download teacher report (.md) ↓</button><button class="btn secondary" type="button" id="checkAnswers">Check my answers ✓</button><button class="btn secondary" type="button" id="back">Back to answers</button></div>
-    <section id="answerCheck" class="hidden" style="margin-top:22px;border-top:1px solid var(--line);padding-top:20px">
-      <div class="eyebrow" style="color:var(--accent)">ANSWER REVIEW</div>
-      <h2 style="font-size:25px;letter-spacing:-.05em;margin:5px 0">Check your answers</h2>
-      <p class="muted" style="font-size:12px">Your answers are compared with expected answers where automatic checking is reliable. For code-writing questions, compare your solution with the sample answer and check that you can explain every line.</p>
-      <div id="autoScore" class="teacher-note" style="margin:12px 0"></div>
-      <div id="answerFeedback"></div>
-    </section>
-  </section>
-  <footer><span><strong>PYTHON LAB</strong> · Learn by building</span><span>Topics covered: Introduction → Functions</span></footer>
+<section class="hero"><div class="eyebrow">Diagnostic assessment · Syllabus sections 01–15</div><h1>Think clearly.<br><span>Code independently.</span></h1><p>This assessment checks your Python programming knowledge from Introduction to Python through Modules & Packages. Work independently and attempt every question.</p><div class="pills"><span>35 questions</span><span>60 minutes</span><span>100 marks</span><span>15 syllabus sections</span></div></section>
+<div class="notice"><strong>Before you begin</strong>Do not use AI, search engines, notes or copied solutions. Your teacher is using this assessment to identify what you understand and what needs more practice. You can move between questions and review your answers before submitting.</div>
+<section class="dashboard"><div class="dash"><div class="dashrow"><span>ASSESSMENT PROGRESS</span><span id="progressText">0 of 35 answered</span></div><div class="track"><div class="fill" id="progressFill"></div></div><div class="dashrow muted"><span id="progressHint">Start with Question 1.</span><span id="progressPct">0%</span></div></div><div class="dash"><div class="dashrow"><span>TIME REMAINING</span><span id="timer" class="timer">60:00</span></div><div class="muted">The assessment submits automatically when time expires.</div></div></section>
+<div class="layout" id="assessmentLayout"><aside class="side"><h3>QUESTION NAVIGATION</h3><div class="qnav" id="qnav"></div><div class="legend"><span>● Green = answered</span><span>● Dark = current question</span><span>○ Light = not answered</span></div></aside><section class="panel"><div id="question"></div><div class="controls"><button class="btn secondary" id="prev">← Previous</button><div><button class="btn secondary" id="skip">Next unanswered</button> <button class="btn primary" id="next">Next →</button></div></div></section></div>
+<div class="submitbox" id="submitbox"><p><strong>Ready to finish?</strong><br>Review your answers, then submit the assessment. You cannot change answers after submission.</p><button class="btn dangerbtn" id="submit">Review & submit</button></div>
+<section id="result"><div class="eyebrow">Assessment submitted</div><h2>Student response report</h2><p class="muted">This report records attempts and responses for teacher review. Programming and written answers are not automatically graded.</p><div class="stats"><div class="stat"><small>ANSWERED</small><strong id="answeredStat">0/35</strong></div><div class="stat"><small>COMPLETION</small><strong id="percentStat">0%</strong></div><div class="stat"><small>TIME USED</small><strong id="timeStat">00:00</strong></div></div><div id="topicReport"></div><div class="actions"><button class="btn primary" id="download">Download teacher report (.md)</button><button class="btn secondary" onclick="window.print()">Print / Save PDF</button></div></section>
 </main>
 <script>
-(() => {
-  const form = document.getElementById('assessment');
-  const questions = [...form.querySelectorAll('.q')];
-  const fields = [...form.querySelectorAll('textarea,input[type=text],input[type=radio]')];
-  const groups = [
-    {name:'Introduction, syntax & data types',ids:['q1','q2','q3','q4']},
-    {name:'Operators, conversion & strings',ids:['q5','q6','q7']},
-    {name:'Lists, tuples, sets & dictionaries',ids:['q8','q9','q10']},
-    {name:'Conditions & loops',ids:['q11','q12','q13']},
-    {name:'Functions',ids:['q14','q15','q16']},
-    {name:'Independent problem-solving',ids:['q17','q18']}
-  ];
-  let seconds = 0, paused = false;
-  const time = document.getElementById('timer');
-  const fmt = n => `${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;
-  setInterval(() => { if(!paused){seconds++;time.textContent=fmt(seconds)} },1000);
-  document.getElementById('pause').addEventListener('click', e => {paused=!paused;e.target.textContent=paused?'Resume':'Pause'});
-  function answered(q){
-    return [...q.querySelectorAll('textarea,input')].some(el => el.type==='radio' ? el.checked : el.value.trim()!=='');
-  }
-  function update(){
-    const n=questions.filter(answered).length, pct=Math.round(n/questions.length*100);
-    document.getElementById('progressText').textContent=`${n} of ${questions.length} answered`;
-    document.getElementById('progressFill').style.width=pct+'%';
-    document.getElementById('progressPct').textContent=pct+'%';
-    document.getElementById('progressHint').textContent=n===0?'Start with any question.':n===questions.length?'Every question has a response.':'An honest attempt helps most.';
-  }
-  fields.forEach(el=>{el.addEventListener('input',update);el.addEventListener('change',update)});
-  document.getElementById('review').addEventListener('click',()=>{
-    const missing=questions.filter(q=>!answered(q));
-    questions.forEach(q=>q.classList.remove('missing'));
-    if(!missing.length){alert('Every question has a response. You can review or create your report.');return}
-    missing.forEach(q=>q.classList.add('missing'));
-    missing[0].scrollIntoView({behavior:'smooth',block:'center'});
-  });
-  function collect(){
-    const a={};
-    questions.forEach(q=>{
-      const id=q.dataset.q;a[id]={};
-      q.querySelectorAll('textarea,input').forEach(el=>{
-        if(el.type==='radio'){if(el.checked)a[id][el.name]=el.value}
-        else a[id][el.name]=el.value.trim();
-      });
-    });
-    return a;
-  }
-  document.getElementById('createReport').addEventListener('click',()=>{
-    const answers=collect(),n=questions.filter(answered).length;
-    document.getElementById('answeredStat').textContent=`${n}/18`;
-    document.getElementById('percentStat').textContent=Math.round(n/18*100)+'%';
-    document.getElementById('timeStat').textContent=fmt(seconds);
-    const container=document.getElementById('skillReport');container.innerHTML='';
-    groups.forEach(g=>{
-      const count=g.ids.filter(id=>Object.values(answers[id]||{}).some(v=>String(v).trim())).length;
-      const el=document.createElement('div');el.className='skill';
-      const top=document.createElement('div');top.className='skilltop';
-      const label=document.createElement('span');label.textContent=g.name;
-      const stat=document.createElement('span');stat.textContent=`${count}/${g.ids.length}`;
-      top.append(label,stat);
-      const bar=document.createElement('div');bar.className='skillbar';
-      const inner=document.createElement('i');inner.style.width=(count/g.ids.length*100)+'%';bar.append(inner);
-      el.append(top,bar);container.append(el);
-    });
-    const report=document.getElementById('report');report.dataset.answers=JSON.stringify(answers);report.dataset.seconds=seconds;report.dataset.answered=n;
-    report.classList.remove('hidden');report.scrollIntoView({behavior:'smooth',block:'start'});
-  });
-  document.getElementById('back').addEventListener('click',()=>form.scrollIntoView({behavior:'smooth',block:'start'}));
-  const modelAnswers = {
-    q1:{title:'Q1 — Output prediction', expected:'Ali\n15', explain:'The first print displays the name. The second adds 1 to 14.'},
-    q2:{title:'Q2 — Data types', expected:'25 → int; 3.14 → float; "25" → str; True → bool', explain:'Text inside quotes is a string; True is a Boolean value.'},
-    q3:{title:'Q3 — Syntax debugging', expected:'print("Hello, " + name)\n# Also acceptable: print("Hello,", name)', explain:'Separate the values with a comma or concatenate strings with +.'},
-    q4:{title:'Q4 — Input and output', expected:'a = int(input("First number: "))\nb = int(input("Second number: "))\nprint(a + b)', explain:'Convert input text to integers before adding.'},
-    q5:{title:'Q5 — Operators and tracing', expected:'7\n14', explain:'x becomes 7, then y becomes 7 × 2 = 14.'},
-    q6:{title:'Q6 — Type conversion', expected:'input() returns a string. int(input(...)) converts suitable numeric text to an integer.', explain:'The integer version can be used for arithmetic.'},
-    q7:{title:'Q7 — String operations', expected:'P\nyth\nPythonPython', explain:'word[0] is the first character; word[1:4] takes indices 1, 2 and 3; multiplying a string repeats it.'},
-    q8:{title:'Q8 — Lists', expected:'mango\n4\n\nappend("orange") adds one item to the end of the list.', explain:'Indexing starts at 0. After appending, the list has four items.'},
-    q9:{title:'Q9 — Tuples and sets', expected:'A list is mutable; a tuple is immutable. A set stores unique values, so duplicates are removed.', explain:'Equivalent explanations are acceptable.'},
-    q10:{title:'Q10 — Dictionaries', expected:'print(student["mark"])\nstudent["mark"] = 85', explain:'Use the key in square brackets to access and update the value.'},
-    q11:{title:'Q11 — Conditions', expected:'marks = int(input("Enter marks: "))\nif marks >= 80:\n    print("Excellent")\nelif marks >= 40:\n    print("Pass")\nelse:\n    print("Try again")', explain:'Check the highest threshold first, then the passing threshold.'},
-    q12:{title:'Q12 — While-loop debugging', expected:'i = 1\nwhile i <= 5:\n    print(i)\n    i += 1', explain:'The loop variable must change each iteration so the condition eventually becomes false.'},
-    q13:{title:'Q13 — Nested loops', expected:'6 times', explain:'The outer loop runs 3 times and the inner loop runs 2 times per outer iteration: 3 × 2 = 6.'},
-    q14:{title:'Q14 — Define and call a function', expected:'def greet():\n    print("Hello, student!")\n\ngreet()', explain:'Define the function with def, then call it using its name and parentheses.'},
-    q15:{title:'Q15 — Parameters and return', expected:'def square(n):\n    return n * n\n\nprint(square(5))', explain:'The function returns 25, which print displays.'},
-    q16:{title:'Q16 — Function debugging', expected:'def add(a, b):\n    result = a + b\n    return result\n\nprint(add(5, 7))', explain:'The original function returns None because it has no return statement.'},
-    q17:{title:'Q17 — Bill calculator', expected:'quantity = int(input("How many notebooks? "))\ntotal = quantity * 40\nprint("Total cost:", total)', explain:'Read the quantity, multiply by 40, and display the result.'},
-    q18:{title:'Q18 — Even-check function', expected:'def is_even(n):\n    return n % 2 == 0\n\nprint(is_even(7))\n# Output: False', explain:'A number is even when its remainder after division by 2 is 0.'}
-  };
-
-  function norm(s) {
-    return String(s || '').toLowerCase().replace(/\s+/g,' ').trim();
-  }
-  function answerFor(id, answers) {
-    const obj = answers[id] || {};
-    return Object.values(obj).filter(v => String(v).trim()).join('\n').trim();
-  }
-  function makeFeedbackCard(item, studentAnswer, status, label) {
-    const card = document.createElement('article');
-    card.className = 'feedback-card ' + (status === 'correct' ? 'correct' : 'review');
-    const top = document.createElement('div'); top.className = 'feedback-top';
-    const title = document.createElement('span'); title.textContent = item.title;
-    const pill = document.createElement('span'); pill.className = 'status-pill'; pill.textContent = label;
-    top.append(title,pill); card.append(top);
-    const student = document.createElement('p'); student.textContent = 'Your answer: ' + (studentAnswer || '[No response]'); card.append(student);
-    const expected = document.createElement('div'); expected.className = 'expected';
-    const strong = document.createElement('strong'); strong.textContent = 'Sample answer / key idea';
-    const pre = document.createElement('pre'); pre.textContent = item.expected;
-    expected.append(strong,pre);
-    const explain = document.createElement('p'); explain.textContent = item.explain;
-    card.append(expected,explain);
-    return card;
-  }
-  document.getElementById('checkAnswers').addEventListener('click',()=>{
-    const answers = JSON.parse(document.getElementById('report').dataset.answers || '{}');
-    const host = document.getElementById('answerFeedback'); host.innerHTML = '';
-    let autoCorrect = 0, autoTotal = 0;
-    // Only questions with reliably comparable answers are scored automatically.
-    const checks = {
-      q1: a => norm(a) === norm('Ali\n15'),
-      q5: a => norm(a) === norm('7\n14'),
-      q7: a => norm(a) === norm('P\nyth\nPythonPython'),
-      q10: a => /student\s*\[\s*["']mark["']\s*\]/i.test(a) && /student\s*\[\s*["']mark["']\s*\]\s*=\s*85/i.test(a),
-      q13: a => /\b6\b/.test(a),
-      q14: a => /def\s+greet\s*\(/.test(a) && /greet\s*\(\s*\)/.test(a) && /hello,\s*student!/i.test(a),
-      q15: a => /def\s+square\s*\(\s*n\s*\)/.test(a) && /return\s+n\s*\*\s*n/.test(a) && /square\s*\(\s*5\s*\)/.test(a),
-      q18: a => /def\s+is_even\s*\(\s*n\s*\)/.test(a) && /%\s*2\s*==\s*0/.test(a) && /is_even\s*\(\s*7\s*\)/.test(a)
-    };
-    Object.keys(modelAnswers).forEach(id=>{
-      const student = answerFor(id,answers);
-      const item = modelAnswers[id];
-      let status = 'review', label = student ? 'Compare with sample' : 'Not answered';
-      if (checks[id]) {
-        autoTotal++;
-        const isRight = checks[id](student);
-        if (isRight) { autoCorrect++; status='correct'; label='Looks correct'; }
-        else { label=student ? 'Check this answer' : 'Not answered'; }
-      }
-      host.append(makeFeedbackCard(item,student,status,label));
-    });
-    document.getElementById('autoScore').textContent =
-      `Automatic checks: ${autoCorrect} / ${autoTotal} look correct. This is a limited check, not a full grade. For all other questions, compare your response with the sample answer and ask your teacher if you are unsure.`;
-    const section = document.getElementById('answerCheck');
-    section.classList.remove('hidden');
-    section.scrollIntoView({behavior:'smooth',block:'start'});
-  });
-
-  document.getElementById('download').addEventListener('click',()=>{
-    const report=document.getElementById('report'),answers=JSON.parse(report.dataset.answers||'{}');
-    const labels={q1:'Output prediction',q2:'Data types',q3:'Syntax debugging',q4:'Input/output',q5:'Operators and tracing',q6:'Type conversion',q7:'String indexing and slicing',q8:'Lists',q9:'Tuples and sets',q10:'Dictionaries',q11:'Conditions',q12:'While-loop debugging',q13:'Nested loops',q14:'Define and call a function',q15:'Parameters and return',q16:'Function debugging',q17:'Bill calculator',q18:'Even-check function'};
-    const lines=[
-      '# Python Lab — Teacher Diagnostic Report',
-      '',
-      `> Generated: ${new Date().toLocaleString()}`,
-      '',
-      '## Assessment summary',
-      '',
-      '| Measure | Result |',
-      '|---|---:|',
-      `| Questions attempted | ${report.dataset.answered}/18 |`,
-      `| Completion | ${Math.round(Number(report.dataset.answered||0)/18*100)}% |`,
-      `| Time elapsed | ${fmt(Number(report.dataset.seconds||0))} |`,
-      '',
-      '## Teacher review notes',
-      '',
-      '- This report records the student’s responses; it does not automatically grade all open-ended answers.',
-      '- Review correctness, reasoning, and independence separately.',
-      '- In a follow-up session, ask the student to explain or modify selected code without AI.',
-      '',
-      '## Student answers',
-      ''
-    ];
-    Object.keys(labels).forEach(id=>{
-      lines.push(`### ${id.toUpperCase()} — ${labels[id]}`,'');
-      const entries=Object.entries(answers[id]||{}).filter(([,v])=>String(v).trim());
-      if(!entries.length) lines.push('_No response._','');
-      else {
-        entries.forEach(([k,v])=>{
-          lines.push(`**${k}:**`);
-          const value=String(v).replace(/\r/g,'').split('\n');
-          if(value.length>1 || /[()=:]/.test(v)) {
-            lines.push('```python',...value,'```','');
-          } else lines.push(v,'');
-        });
-      }
-    });
-    lines.push('---','','_Generated by Python Lab._');
-    const blob=new Blob([lines.join('\n')],{type:'text/markdown;charset=utf-8'});
-    const url=URL.createObjectURL(blob),a=document.createElement('a');
-    a.href=url;a.download='python-diagnostic-teacher-report.md';document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);
-  });
-  update();
-})();
-</script>
-</body>
-</html>
+const BANK = [{"id": "Q01", "topic": "Introduction to Python", "type": "MCQ", "prompt": "Which statement best describes Python?", "expected": "Python is a high-level, general-purpose programming language.", "marks": 2, "options": ["A database", "A high-level programming language", "An operating system", "A web browser"], "correct_index": 1, "explanation": "Python is a programming language used for many kinds of software."}, {"id": "Q02", "topic": "Basic Syntax", "type": "MCQ", "prompt": "Which symbol starts a single-line comment in Python?", "expected": "#", "marks": 2, "options": ["//", "#", "<!--", "**"], "correct_index": 1, "explanation": "Python comments begin with #."}, {"id": "Q03", "topic": "Variables & Data Types", "type": "MCQ", "prompt": "Which is a valid Python variable name?", "expected": "student_name", "marks": 2, "options": ["2student", "student-name", "student_name", "class"], "correct_index": 2, "explanation": "Variable names cannot start with a digit or contain hyphens; class is reserved."}, {"id": "Q04", "topic": "Operators", "type": "MCQ", "prompt": "What is the value of 17 // 5?", "expected": "3", "marks": 2, "options": ["2", "3", "3.4", "4"], "correct_index": 1, "explanation": "// performs floor division."}, {"id": "Q05", "topic": "Input and Output", "type": "MCQ", "prompt": "Which function receives text typed by the user?", "expected": "input()", "marks": 2, "options": ["print()", "input()", "type()", "len()"], "correct_index": 1, "explanation": "input() reads user input as a string."}, {"id": "Q06", "topic": "Type Conversion", "type": "MCQ", "prompt": "What does int('24') return?", "expected": "24", "marks": 2, "options": ["'24'", "24", "24.0", "Error"], "correct_index": 1, "explanation": "int() converts a numeric string to an integer."}, {"id": "Q07", "topic": "Strings", "type": "MCQ", "prompt": "What is 'PYTHON'[1:4]?", "expected": "YTH", "marks": 2, "options": ["PYT", "YTH", "THO", "YTHO"], "correct_index": 1, "explanation": "Slicing includes the start index and excludes the stop index."}, {"id": "Q08", "topic": "Lists", "type": "MCQ", "prompt": "Which list method adds one item to the end of a list?", "expected": "append()", "marks": 2, "options": ["add()", "append()", "extend_one()", "insert_end()"], "correct_index": 1, "explanation": "append() adds one item at the end."}, {"id": "Q09", "topic": "Variables & Data Types", "type": "Output", "prompt": "Predict the output:
+x = 6
+y = 2.5
+print(type(x).__name__)
+print(x + y)", "expected": "int
+8.5", "marks": 3, "options": null, "correct_index": null, "explanation": "x is an integer; adding a float produces 8.5."}, {"id": "Q10", "topic": "Operators", "type": "Output", "prompt": "Predict the output:
+a = 10
+b = 3
+print(a % b)
+print(a ** b)", "expected": "1
+1000", "marks": 3, "options": null, "correct_index": null, "explanation": "% gives the remainder; ** raises to a power."}, {"id": "Q11", "topic": "Input and Output", "type": "Output", "prompt": "What is displayed?
+name = 'Mina'
+print('Hello', name, '!')", "expected": "Hello Mina !", "marks": 2, "options": null, "correct_index": null, "explanation": "print() separates arguments with a space by default."}, {"id": "Q12", "topic": "Strings", "type": "Output", "prompt": "Predict the output:
+word = 'coding'
+print(word[0])
+print(word[-1])
+print(word[1:4])", "expected": "c
+g
+odi", "marks": 3, "options": null, "correct_index": null, "explanation": "Positive and negative indexing access characters from either end."}, {"id": "Q13", "topic": "Lists", "type": "Output", "prompt": "Predict the output:
+nums = [4, 7, 2]
+nums.append(9)
+nums[0] = 5
+print(nums)
+print(len(nums))", "expected": "[5, 7, 2, 9]
+4", "marks": 3, "options": null, "correct_index": null, "explanation": "append adds 9; index 0 is replaced with 5."}, {"id": "Q14", "topic": "Tuples & Sets", "type": "Output", "prompt": "Predict the output:
+point = (3, 8)
+print(point[1])
+values = {2, 2, 5, 5, 5}
+print(len(values))", "expected": "8
+2", "marks": 3, "options": null, "correct_index": null, "explanation": "Tuples support indexing; sets keep unique values."}, {"id": "Q15", "topic": "Dictionaries", "type": "Output", "prompt": "Predict the output:
+student = {'name': 'Ayan', 'mark': 70}
+student['mark'] = 85
+print(student['name'])
+print(student['mark'])", "expected": "Ayan
+85", "marks": 3, "options": null, "correct_index": null, "explanation": "A dictionary value can be updated using its key."}, {"id": "Q16", "topic": "Basic Syntax", "type": "Debug", "prompt": "Find and correct the error:
+if 5 > 2
+    print('Yes')", "expected": "Add a colon after the condition: if 5 > 2:", "marks": 2, "options": null, "correct_index": null, "explanation": "An if statement header must end with a colon."}, {"id": "Q17", "topic": "Variables & Data Types", "type": "Debug", "prompt": "Find and correct the error:
+2name = 'Ria'
+print(2name)", "expected": "Use a valid identifier, e.g. name = 'Ria'; print(name)", "marks": 2, "options": null, "correct_index": null, "explanation": "A variable name cannot begin with a number."}, {"id": "Q18", "topic": "Operators", "type": "Debug", "prompt": "The code should test whether n is equal to 10. Correct it:
+n = 10
+if n = 10:
+    print('Ten')", "expected": "Use == for comparison: if n == 10:", "marks": 2, "options": null, "correct_index": null, "explanation": "A single = assigns a value; == compares values."}, {"id": "Q19", "topic": "Control Statements", "type": "Debug", "prompt": "Correct the indentation:
+age = 16
+if age >= 18:
+print('Adult')
+else:
+print('Minor')", "expected": "Indent both print statements inside their respective branches.", "marks": 2, "options": null, "correct_index": null, "explanation": "Python uses indentation to define blocks."}, {"id": "Q20", "topic": "Loops", "type": "Debug", "prompt": "This loop should print 1 to 4 but does not stop. Fix it:
+i = 1
+while i <= 4:
+    print(i)", "expected": "Add i += 1 inside the loop.", "marks": 2, "options": null, "correct_index": null, "explanation": "The loop variable must change so the condition eventually becomes false."}, {"id": "Q21", "topic": "Type Conversion", "type": "Fill", "prompt": "Complete the code so input is converted to an integer:
+age = ______(input('Age: '))", "expected": "int", "marks": 2, "options": null, "correct_index": null, "explanation": "int() converts the input string to an integer."}, {"id": "Q22", "topic": "Lists", "type": "Fill", "prompt": "Complete the statement to insert 'pear' at index 1:
+fruits = ['apple', 'mango']
+fruits.______(1, 'pear')", "expected": "insert", "marks": 2, "options": null, "correct_index": null, "explanation": "insert(index, value) inserts an item at a chosen position."}, {"id": "Q23", "topic": "Dictionaries", "type": "Fill", "prompt": "Complete the expression to safely read key 'grade' with default 'N/A':
+result = record.______('grade', 'N/A')", "expected": "get", "marks": 2, "options": null, "correct_index": null, "explanation": "get() can return a default when a key is missing."}, {"id": "Q24", "topic": "Loops", "type": "Fill", "prompt": "Complete the range so the loop prints 0, 1, 2, 3:
+for i in range(____):
+    print(i)", "expected": "4", "marks": 2, "options": null, "correct_index": null, "explanation": "range(4) generates 0 through 3."}, {"id": "Q25", "topic": "Tuples", "type": "Concept", "prompt": "State two differences between a list and a tuple.", "expected": "Lists are mutable; tuples are immutable. Lists use [] and tuples commonly use ().", "marks": 3, "options": null, "correct_index": null, "explanation": "Award marks for mutability and syntax/use distinction."}, {"id": "Q26", "topic": "Sets", "type": "Concept", "prompt": "What happens to duplicate values when they are added to a set? Name one set operation.", "expected": "Duplicates are stored only once; examples include union, intersection, difference or symmetric difference.", "marks": 3, "options": null, "correct_index": null, "explanation": "Sets contain unique elements and support mathematical set operations."}, {"id": "Q27", "topic": "Functions", "type": "Concept", "prompt": "Explain the difference between a parameter and an argument.", "expected": "A parameter is a variable in the function definition; an argument is the value supplied when calling the function.", "marks": 3, "options": null, "correct_index": null, "explanation": "Look for the distinction between definition and function call."}, {"id": "Q28", "topic": "Input and Output", "type": "Programming", "prompt": "Write a program that asks for a user's name and age, then prints a sentence containing both.", "expected": "name = input(...); age = input(...); print(...)", "marks": 4, "options": null, "correct_index": null, "explanation": "Award for two inputs and a clear output using both values."}, {"id": "Q29", "topic": "Strings", "type": "Programming", "prompt": "Ask for a word and display its first character, last character and length. Assume the input is not empty.", "expected": "word = input(...); print(word[0]); print(word[-1]); print(len(word))", "marks": 4, "options": null, "correct_index": null, "explanation": "Award for correct indexing and len()."}, {"id": "Q30", "topic": "Lists", "type": "Programming", "prompt": "Create a list of five numbers. Display the largest and smallest values using built-in functions.", "expected": "numbers = [...]; print(max(numbers)); print(min(numbers))", "marks": 4, "options": null, "correct_index": null, "explanation": "Award for a five-item list and correct max/min use."}, {"id": "Q31", "topic": "Control Statements", "type": "Programming", "prompt": "Ask for a number and print whether it is positive, negative or zero.", "expected": "Use input conversion and if/elif/else comparisons.", "marks": 4, "options": null, "correct_index": null, "explanation": "Award for conversion and all three correctly ordered cases."}, {"id": "Q32", "topic": "Functions", "type": "Programming", "prompt": "Write a function called rectangle_area(length, width) that returns the area. Call it with 5 and 3 and print the result.", "expected": "def rectangle_area(length, width): return length * width; print(rectangle_area(5, 3))", "marks": 4, "options": null, "correct_index": null, "explanation": "Award for function definition, parameters, return and call."}, {"id": "Q33", "topic": "Operators", "type": "Logic", "prompt": "A shop gives a 10% discount when the bill is at least 1000. Write the steps or code to calculate the amount payable for a given bill.", "expected": "If bill >= 1000, payable = bill * 0.9; otherwise payable = bill.", "marks": 6, "options": null, "correct_index": null, "explanation": "Award for correct condition and calculation."}, {"id": "Q34", "topic": "Loops", "type": "Logic", "prompt": "Write a for loop that calculates the sum of all integers from 1 to 10.", "expected": "total = 0; for n in range(1, 11): total += n", "marks": 6, "options": null, "correct_index": null, "explanation": "Award for accumulator initialization, correct range and update."}, {"id": "Q35", "topic": "Modules & Packages", "type": "Logic", "prompt": "Write code to import the math module and display the square root of 81. Also name the function used.", "expected": "import math; print(math.sqrt(81))", "marks": 5, "options": null, "correct_index": null, "explanation": "Award for import, qualified function call and sqrt identification."}];
+const TOTAL_SECONDS=3600;
+let current=0, remaining=TOTAL_SECONDS, submitted=false, answers={};
+const $=id=>document.getElementById(id);
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function isAnswered(q){const a=answers[q.id];return a!==undefined && String(a).trim()!==''}
+function updateProgress(){
+ const n=BANK.filter(isAnswered).length,p=Math.round(n/BANK.length*100);
+ $('progressText').textContent=`${n} of ${BANK.length} answered`;$('progressFill').style.width=p+'%';$('progressPct').textContent=p+'%';
+ $('progressHint').textContent=n===0?'Start with Question 1.':n===BANK.length?'All questions have a response.':'Keep going; you can return to any question.';
+ document.querySelectorAll('#qnav button').forEach((b,i)=>{b.classList.toggle('active',i===current);b.classList.toggle('done',isAnswered(BANK[i]))});
+}
+function render(){
+ const q=BANK[current], box=$('question');
+ let prompt=q.prompt.replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ let answer='';
+ if(q.type==='MCQ'){
+   answer='<div class="choices">'+q.options.map((o,i)=>`<label class="choice"><input type="radio" name="mcq" value="${i}" ${answers[q.id]===String(i)?'checked':''}><span>${String.fromCharCode(65+i)}. ${o}</span></label>`).join('')+'</div>';
+ }else{
+   answer=`<div class="answer"><textarea id="answerText" placeholder="${q.type==='Programming'||q.type==='Fill'?'Write your Python code or answer here...':'Write your answer here...'}">${(answers[q.id]||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}</textarea></div>`;
+ }
+ box.innerHTML=`<div class="qtop"><span class="badge">${q.topic}</span><span class="badge">${q.type}</span><span class="marks">${q.marks} marks</span></div><h2 class="qtitle">Question ${current+1} of ${BANK.length}</h2><div class="prompt">${prompt}</div>${answer}`;
+ if(q.type==='MCQ') box.querySelectorAll('input').forEach(el=>el.addEventListener('change',e=>{answers[q.id]=e.target.value;updateProgress()}));
+ else $('answerText').addEventListener('input',e=>{answers[q.id]=e.target.value;updateProgress()});
+ $('prev').disabled=current===0;$('prev').style.opacity=current===0?.45:1;
+ $('next').textContent=current===BANK.length-1?'Finish →':'Next →';updateProgress();
+}
+function buildNav(){
+ $('qnav').innerHTML=BANK.map((q,i)=>`<button type="button" data-i="${i}">${i+1}</button>`).join('');
+ $('qnav').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{current=Number(b.dataset.i);render()}));
+}
+function goNext(){if(current<BANK.length-1){current++;render()}else $('submitbox').scrollIntoView({behavior:'smooth'})}
+$('prev').onclick=()=>{if(current>0){current--;render()}};
+$('next').onclick=goNext;
+$('skip').onclick=()=>{let i=BANK.findIndex((q,idx)=>idx>current&&!isAnswered(q));if(i<0)i=BANK.findIndex(q=>!isAnswered(q));if(i>=0){current=i;render()}else alert('Every question has a response.')};
+function submitAssessment(auto=false){
+ if(submitted)return;
+ const missing=BANK.filter(q=>!isAnswered(q)).length;
+ if(!auto&&!confirm(`Submit your assessment? ${missing} question(s) are unanswered. You cannot edit after submission.`))return;
+ submitted=true;clearInterval(clock);
+ $('assessmentLayout').style.display='none';$('submitbox').style.display='none';$('answeredStat').textContent=`${BANK.length-missing}/${BANK.length}`;
+ $('percentStat').textContent=Math.round((BANK.length-missing)/BANK.length*100)+'%';$('timeStat').textContent=fmt(TOTAL_SECONDS-remaining);
+ const topics=[...new Set(BANK.map(q=>q.topic))];$('topicReport').innerHTML=topics.map(t=>{let qs=BANK.filter(q=>q.topic===t),n=qs.filter(isAnswered).length;return `<div class="reportline"><strong>${t}</strong> — ${n}/${qs.length} attempted</div>`}).join('');
+ $('result').style.display='block';$('result').scrollIntoView({behavior:'smooth'});
+}
+$('submit').onclick=()=>submitAssessment(false);
+let clock=setInterval(()=>{if(submitted)return;remaining--; $('timer').textContent=fmt(remaining);if(remaining<=300)$('timer').classList.add('danger');if(remaining<=0)submitAssessment(true)},1000);
+function makeReport(){
+ const lines=['# Python Lab — Teacher Diagnostic Report','',`- Student: Arth`,`- Assessment: Python Programming — Syllabus Sections 1–15`,`- Date: ${new Date().toLocaleString()}`,`- Time used: ${fmt(TOTAL_SECONDS-remaining)}`,`- Attempted: ${BANK.filter(isAnswered).length}/35`,'','## Topic-wise attempts'];
+ [...new Set(BANK.map(q=>q.topic))].forEach(t=>{let qs=BANK.filter(q=>q.topic===t);lines.push(`- ${t}: ${qs.filter(isAnswered).length}/${qs.length} attempted`)});
+ lines.push('','## Question-by-question responses');
+ BANK.forEach((q,i)=>{lines.push('',`### ${q.id} — ${q.topic} (${q.marks} marks)`,`**Question:** ${q.prompt}`,`**Student response:** ${answers[q.id]===undefined||answers[q.id]===''?'[Unanswered]':answers[q.id]}`,`**Expected answer / marking guide:** ${q.expected}`,`**Teacher note:** ${q.explanation}`)});
+ lines.push('','> Note: This report records responses. Do not treat attempt counts as correctness scores. Manually evaluate code and written responses using the expected answers and marking guidance.');
+ return lines.join('\\n');
+}
+$('download').onclick=()=>{let blob=new Blob([makeReport()],{type:'text/markdown;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Python_Lab_Arth_Diagnostic_Report.md';a.click();URL.revokeObjectURL(url)};
+buildNav();render();
+</script></body></html>
